@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AnyRUA — Turn any VLM into a smooth Robot-Use Agent</title>
+    <meta
+      name="description"
+      content="Open-source unified browser cockpit for smooth 3D robot manipulation with mouse & keyboard or any Vision-Language Model API across LIBERO, RoboTwin 2.0, and RoboDojo."
+    />
+    <meta property="og:title" content="AnyRUA — Turn any VLM into a smooth Robot-Use Agent" />
+    <meta
+      property="og:description"
+      content="Zero-training Robot-Use Agent cockpit across LIBERO (MuJoCo), RoboTwin 2.0 (SAPIEN), and RoboDojo (Isaac Sim)."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Minimal Frontier Lab Navigation -->
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="#" class="brand">
+          <img src="favicon.svg" alt="AnyRUA" class="brand-mark" />
+          <span>AnyRUA</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#demos" data-i18n="nav.demos">Demos</a>
+          <a href="#capabilities" data-i18n="nav.why">Capabilities</a>
+          <a href="#gallery" data-i18n="nav.gallery">Recordings</a>
+          <a href="#architecture" data-i18n="nav.arch">Architecture</a>
+          <a href="#quickstart" data-i18n="nav.quickstart">Quick Start</a>
+        </nav>
+
+        <div class="nav-actions">
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <button type="button" class="lang-btn" data-lang="zh">中文</button>
+            <span class="lang-sep">/</span>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          </div>
+          <a
+            href="https://github.com/fiue762/AnyRUA"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-ink btn-sm"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+              />
+            </svg>
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Editorial Hero + Full-Width Video Stage -->
+      <section class="hero" id="demos">
+        <div class="container">
+          <div class="hero-grid">
+            <div>
+              <div class="hero-kicker" data-i18n="hero.eyebrow">OPEN-SOURCE ROBOT-USE AGENT · MIT</div>
+              <h1 class="hero-title" data-i18n="hero.title" data-i18n-html>
+                Turn any vision model into a smooth <span class="editorial-accent">Robot-Use Agent</span>.
+              </h1>
+            </div>
+            <div class="hero-aside">
+              <p class="hero-sub" data-i18n="hero.sub">
+                A unified live browser cockpit for smooth 3D robot manipulation — pilot directly with mouse and keyboard, or hand the exact same interface to any VLM API across LIBERO, RoboTwin 2.0, and RoboDojo.
+              </p>
+              <div class="hero-ctas">
+                <a href="#quickstart" class="btn btn-ink" data-i18n="hero.ctaStart">Get Started</a>
+                <a href="#gallery" class="btn btn-outline" data-i18n="hero.ctaGallery">Watch Recordings</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-frame">
+            <div class="stage-video-wrap">
+              <video id="hero-video" autoplay muted loop playsinline controls preload="metadata"></video>
+            </div>
+
+            <div class="stage-meta-bar">
+              <div class="stage-meta-left">
+                <span class="stage-tag" data-i18n="theater.live">1× REAL-TIME · UNEDITED · NO SUBTITLES · ZERO TRAINING</span>
+                <span class="stage-tag" id="hero-task-code">libero_spatial:9 · seed 79</span>
+                <span id="hero-goal-text"></span>
+              </div>
+              <div class="stage-controls">
+                <div class="speed-toggle" role="group" aria-label="Playback speed">
+                  <button type="button" class="speed-btn active" data-hero-speed="1">1×</button>
+                  <button type="button" class="speed-btn" data-hero-speed="2">2×</button>
+                </div>
+                <button type="button" class="stage-action-btn" id="hero-open-modal">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                  </svg>
+                  <span data-i18n="theater.fullscreen">Expand</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="stage-switcher" id="hero-switcher"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Editorial Spec Ledger -->
+      <section class="ledger" aria-label="Key technical specifications">
+        <div class="container">
+          <div class="ledger-grid">
+            <div class="ledger-cell">
+              <span class="ledger-label" data-i18n="spec.l1">Control Loop</span>
+              <span class="ledger-value" data-i18n="spec.v1">30 Hz Velocity-Inheriting RTC</span>
+            </div>
+            <div class="ledger-cell">
+              <span class="ledger-label" data-i18n="spec.l2">Training Required</span>
+              <span class="ledger-value" data-i18n="spec.v2">Zero · Any Cloud or Local VLM</span>
+            </div>
+            <div class="ledger-cell">
+              <span class="ledger-label" data-i18n="spec.l3">Native Simulators</span>
+              <span class="ledger-value">LIBERO · RoboTwin 2.0 · RoboDojo</span>
+            </div>
+            <div class="ledger-cell">
+              <span class="ledger-label" data-i18n="spec.l4">Integration</span>
+              <span class="ledger-value">Browser GUI · HTTP API · MCP</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Capabilities (Anthropic / π Hairline Matrix) -->
+      <section class="section" id="capabilities">
+        <div class="container">
+          <div class="section-header-split reveal">
+            <div class="section-kicker" data-i18n="why.kicker">Why AnyRUA</div>
+            <div>
+              <h2 class="section-title" data-i18n="why.title">Computer-use fluidity, built natively for 3D robotics.</h2>
+              <p class="section-desc" data-i18n="why.desc"></p>
+            </div>
+          </div>
+
+          <div class="feature-matrix reveal">
+            <article class="feature-cell">
+              <span class="feature-index">01</span>
+              <h3 data-i18n="f1.title">Smooth direct visual control — not clunky button mashing</h3>
+              <p data-i18n="f1.body"></p>
+              <div class="spec-line">
+                <span>pixel → depth → 3D → IK</span>
+                <span>30 Hz RTC</span>
+                <span>Binary JPEG</span>
+                <span>SRL</span>
+              </div>
+            </article>
+
+            <article class="feature-cell">
+              <span class="feature-index">02</span>
+              <h3 data-i18n="f2.title">Any model, zero training, ready in 60 seconds</h3>
+              <p data-i18n="f2.body"></p>
+              <div class="spec-line">
+                <span>Zero Fine-Tuning</span>
+                <span>Built-in API Modal</span>
+                <span>Keyless Manual Teleop</span>
+              </div>
+            </article>
+
+            <article class="feature-cell">
+              <span class="feature-index">03</span>
+              <h3 data-i18n="f3.title">One unified cockpit across major simulators</h3>
+              <p data-i18n="f3.body"></p>
+              <div class="spec-line">
+                <span>MuJoCo · SAPIEN · Isaac Sim</span>
+                <span>Franka &amp; Dual-Arm</span>
+                <span>~30-Line Adapter</span>
+              </div>
+            </article>
+
+            <article class="feature-cell">
+              <span class="feature-index">04</span>
+              <h3 data-i18n="f4.title">Human-AI shared interface &amp; full visual transparency</h3>
+              <p data-i18n="f4.body"></p>
+              <div class="spec-line">
+                <span>Head &amp; Wrist Views</span>
+                <span>Live 3D Readouts</span>
+                <span>Esc Safety Hold</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="models-band reveal">
+            <span class="models-label" data-i18n="eco.models">Compatible VLM APIs</span>
+            <div class="models-list">
+              <span>Zhipu GLM</span>
+              <span>OpenAI</span>
+              <span>Anthropic Claude</span>
+              <span>Google Gemini</span>
+              <span>Qwen-VL</span>
+              <span>DeepSeek</span>
+              <span>Kimi</span>
+              <span>SiliconFlow</span>
+              <span>OpenRouter</span>
+              <span>Ollama</span>
+              <span>vLLM</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Matte-Ink Cinema Gallery (OpenAI / Dexmal Rhythm) -->
+      <section class="section section-dark" id="gallery">
+        <div class="container">
+          <div class="section-header-split reveal">
+            <div class="section-kicker" data-i18n="gallery.kicker">Recordings</div>
+            <div>
+              <h2 class="section-title" data-i18n="gallery.title">Full-screen autonomous rollouts at 1× real time.</h2>
+              <p class="section-desc" data-i18n="gallery.desc"></p>
+            </div>
+          </div>
+
+          <div class="gallery-toolbar reveal">
+            <div class="filter-group" role="tablist" aria-label="Filter recordings by simulator">
+              <button type="button" class="filter-btn active" data-filter="all" data-i18n="gallery.all">All</button>
+              <button type="button" class="filter-btn" data-filter="libero">LIBERO (MuJoCo)</button>
+              <button type="button" class="filter-btn" data-filter="robotwin">RoboTwin 2.0 (SAPIEN)</button>
+              <button type="button" class="filter-btn" data-filter="robodojo">RoboDojo (Isaac Sim)</button>
+            </div>
+
+            <a
+              href="https://github.com/fiue762/AnyRUA/releases/tag/v0.1.0"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-dark-outline btn-sm"
+            >
+              <span data-i18n="gallery.download">Download 1536×864 Archive</span>
+            </a>
+          </div>
+
+          <div class="gallery-grid" id="gallery-grid"></div>
+        </div>
+      </section>
+
+      <!-- Architecture & 30-Line Custom Adapter -->
+      <section class="section" id="architecture">
+        <div class="container">
+          <div class="section-header-split reveal">
+            <div class="section-kicker" data-i18n="arch.kicker">Architecture</div>
+            <div>
+              <h2 class="section-title" data-i18n="arch.title">One deterministic pipeline from screen pixels to smooth 3D motion.</h2>
+              <p class="section-desc" data-i18n="arch.desc"></p>
+            </div>
+          </div>
+
+          <div class="arch-steps reveal">
+            <div class="arch-col">
+              <span class="arch-num">01</span>
+              <h4 data-i18n="arch.s1.t">Human or Any VLM</h4>
+              <p data-i18n="arch.s1.d"></p>
+              <span class="arch-spec">Mouse · SkyDive · X11 Harness · MCP</span>
+            </div>
+
+            <div class="arch-col">
+              <span class="arch-num">02</span>
+              <h4 data-i18n="arch.s2.t">Unified Browser Cockpit</h4>
+              <p data-i18n="arch.s2.d"></p>
+              <span class="arch-spec">Binary JPEG · Click / Drag · SRL</span>
+            </div>
+
+            <div class="arch-col">
+              <span class="arch-num">03</span>
+              <h4 data-i18n="arch.s3.t">30 Hz RTC &amp; RGB-D IK</h4>
+              <p data-i18n="arch.s3.d"></p>
+              <span class="arch-spec">pixel → depth → 3D → IK · Hold</span>
+            </div>
+
+            <div class="arch-col">
+              <span class="arch-num">04</span>
+              <h4 data-i18n="arch.s4.t">Simulators &amp; Custom Robots</h4>
+              <p data-i18n="arch.s4.d"></p>
+              <span class="arch-spec">MuJoCo · SAPIEN · Isaac · Custom</span>
+            </div>
+          </div>
+
+          <div class="code-panel reveal">
+            <div class="code-head">
+              <span class="code-filename" data-i18n="adapter.label"></span>
+              <div class="code-actions">
+                <a
+                  href="https://github.com/fiue762/AnyRUA/blob/main/examples/add_custom_benchmark.py"
+                  target="_blank"
+                  rel="noopener"
+                  class="code-link"
+                  data-i18n="adapter.view"
+                >View on GitHub →</a>
+                <button type="button" class="copy-btn" id="copy-adapter-btn">
+                  <span class="copy-label" data-i18n="btn.copy">Copy</span>
+                </button>
+              </div>
+            </div>
+            <pre class="code-pre" id="adapter-code"><span class="tok-kw">from</span> freefall.sim.adapters.libero <span class="tok-kw">import</span> LiberoAdapter
+<span class="tok-kw">from</span> freefall.sim.adapters.registry <span class="tok-kw">import</span> register_benchmark
+
+<span class="tok-dec">@register_benchmark</span>(
+    <span class="tok-str">"my_custom_env"</span>,
+    metadata={
+        <span class="tok-str">"display_name"</span>: <span class="tok-str">"LIBERO basket task"</span>,
+        <span class="tok-str">"embodiment"</span>: <span class="tok-str">"Franka Emika Panda"</span>,
+        <span class="tok-str">"tasks"</span>: [<span class="tok-str">"libero_object:0"</span>],
+        <span class="tok-str">"default_task"</span>: <span class="tok-str">"libero_object:0"</span>,
+    },
+)
+<span class="tok-kw">def</span> <span class="tok-fn">create_basket_task</span>(task_name=<span class="tok-kw">None</span>, **kwargs):
+    <span class="tok-kw">return</span> LiberoAdapter(task_name=task_name <span class="tok-kw">or</span> <span class="tok-str">"libero_object:0"</span>, **kwargs)</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Developer Quick Start & Controls -->
+      <section class="section section-paper-2" id="quickstart">
+        <div class="container">
+          <div class="section-header-split reveal">
+            <div class="section-kicker" data-i18n="qs.kicker">Quick Start</div>
+            <div>
+              <h2 class="section-title" data-i18n="qs.title">Up and steering in 60 seconds.</h2>
+              <p class="section-desc" data-i18n="qs.desc"></p>
+            </div>
+          </div>
+
+          <div class="workbench reveal">
+            <div class="code-panel">
+              <div class="code-head">
+                <div class="term-tabs" role="tablist">
+                  <button type="button" class="term-tab active" data-tab="libero">LIBERO</button>
+                  <button type="button" class="term-tab" data-tab="robotwin">RoboTwin 2.0</button>
+                  <button type="button" class="term-tab" data-tab="robodojo">RoboDojo</button>
+                  <button type="button" class="term-tab" data-tab="cli">CLI &amp; Doctor</button>
+                </div>
+                <button type="button" class="copy-btn" id="copy-term-btn">
+                  <span class="copy-label" data-i18n="btn.copy">Copy</span>
+                </button>
+              </div>
+              <pre class="code-pre" id="term-code"></pre>
+              <div class="term-note" id="term-note"></div>
+            </div>
+
+            <div class="controls-panel">
+              <h3 data-i18n="ctrl.title">Controls at a Glance</h3>
+              <p class="controls-sub" data-i18n="ctrl.sub"></p>
+              <ul class="control-list">
+                <li class="control-row">
+                  <span class="kbd-wrap"><kbd>Click</kbd></span>
+                  <span data-i18n="ctrl.c1"></span>
+                </li>
+                <li class="control-row">
+                  <span class="kbd-wrap"><kbd>Alt</kbd><kbd>Click</kbd></span>
+                  <span data-i18n="ctrl.c2"></span>
+                </li>
+                <li class="control-row">
+                  <span class="kbd-wrap"><kbd>Drag</kbd></span>
+                  <span data-i18n="ctrl.c3"></span>
+                </li>
+                <li class="control-row">
+                  <span class="kbd-wrap"><kbd>Shift</kbd><kbd>Drag</kbd></span>
+                  <span data-i18n="ctrl.c4"></span>
+                </li>
+                <li class="control-row">
+                  <span class="kbd-wrap"><kbd>G</kbd><kbd>V</kbd></span>
+                  <span data-i18n="ctrl.c5"></span>
+                </li>
+                <li class="control-row">
+                  <span class="kbd-wrap"><kbd>/</kbd><kbd>r up 12</kbd></span>
+                  <span data-i18n="ctrl.c6"></span>
+                </li>
+                <li class="control-row">
+                  <span class="kbd-wrap"><kbd>Esc</kbd></span>
+                  <span data-i18n="ctrl.c7"></span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Positioning Matrix & Docs -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header-split reveal">
+            <div class="section-kicker" data-i18n="cmp.kicker">Positioning</div>
+            <div>
+              <h2 class="section-title" data-i18n="cmp.title">Designed for engineers building robot agents today.</h2>
+            </div>
+          </div>
+
+          <div class="table-wrap reveal">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th data-i18n="cmp.th1">Approach</th>
+                  <th data-i18n="cmp.th2">Zero Training</th>
+                  <th data-i18n="cmp.th3">Any VLM API</th>
+                  <th data-i18n="cmp.th4">Smooth Mouse / Drag / SRL Cockpit</th>
+                  <th data-i18n="cmp.th5">Multi-Simulator</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-i18n="cmp.r1.c1"></td>
+                  <td data-i18n="cmp.r1.c2"></td>
+                  <td data-i18n="cmp.r1.c3"></td>
+                  <td class="muted-cell" data-i18n="cmp.r1.c4"></td>
+                  <td class="muted-cell" data-i18n="cmp.r1.c5"></td>
+                </tr>
+                <tr>
+                  <td data-i18n="cmp.r2.c1"></td>
+                  <td data-i18n="cmp.r2.c2"></td>
+                  <td data-i18n="cmp.r2.c3"></td>
+                  <td class="muted-cell" data-i18n="cmp.r2.c4"></td>
+                  <td class="muted-cell" data-i18n="cmp.r2.c5"></td>
+                </tr>
+                <tr>
+                  <td data-i18n="cmp.r3.c1"></td>
+                  <td class="muted-cell" data-i18n="cmp.r3.c2"></td>
+                  <td class="muted-cell" data-i18n="cmp.r3.c3"></td>
+                  <td class="muted-cell" data-i18n="cmp.r3.c4"></td>
+                  <td class="muted-cell" data-i18n="cmp.r3.c5"></td>
+                </tr>
+                <tr class="row-anyrua">
+                  <td data-i18n="cmp.r4.c1"></td>
+                  <td data-i18n="cmp.r4.c2"></td>
+                  <td data-i18n="cmp.r4.c3"></td>
+                  <td data-i18n="cmp.r4.c4" data-i18n-html></td>
+                  <td data-i18n="cmp.r4.c5"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="section-header-split reveal" style="margin-top:96px;margin-bottom:40px;">
+            <div class="section-kicker" data-i18n="docs.kicker">Documentation</div>
+            <div>
+              <h2 class="section-title" data-i18n="docs.title">Guides, protocols, and extensibility.</h2>
+            </div>
+          </div>
+
+          <div class="docs-list reveal">
+            <a
+              href="https://github.com/fiue762/AnyRUA/blob/main/docs/MODEL_INTEGRATION.md"
+              target="_blank"
+              rel="noopener"
+              class="doc-item"
+            >
+              <h4 data-i18n="docs.d1.t">Connect Any Model</h4>
+              <p data-i18n="docs.d1.d"></p>
+              <span class="doc-arrow">MODEL_INTEGRATION.md →</span>
+            </a>
+
+            <a
+              href="https://github.com/fiue762/AnyRUA/blob/main/docs/GUI_HARNESS.md"
+              target="_blank"
+              rel="noopener"
+              class="doc-item"
+            >
+              <h4 data-i18n="docs.d2.t">Autonomous GUI Harness</h4>
+              <p data-i18n="docs.d2.d"></p>
+              <span class="doc-arrow">GUI_HARNESS.md →</span>
+            </a>
+
+            <a
+              href="https://github.com/fiue762/AnyRUA/blob/main/docs/ACTION_PROTOCOL.md"
+              target="_blank"
+              rel="noopener"
+              class="doc-item"
+            >
+              <h4 data-i18n="docs.d3.t">HTTP Action API &amp; MCP</h4>
+              <p data-i18n="docs.d3.d"></p>
+              <span class="doc-arrow">ACTION_PROTOCOL.md →</span>
+            </a>
+
+            <a
+              href="https://github.com/fiue762/AnyRUA/blob/main/docs/ADDING_BENCHMARKS.md"
+              target="_blank"
+              rel="noopener"
+              class="doc-item"
+            >
+              <h4 data-i18n="docs.d4.t">Add Custom Simulators</h4>
+              <p data-i18n="docs.d4.d"></p>
+              <span class="doc-arrow">ADDING_BENCHMARKS.md →</span>
+            </a>
+          </div>
+
+          <div class="closing-band reveal">
+            <div>
+              <h2 data-i18n="cta.title">Start steering robots in 60 seconds.</h2>
+              <p data-i18n="cta.desc"></p>
+            </div>
+            <div class="closing-actions">
+              <a
+                href="https://github.com/fiue762/AnyRUA"
+                target="_blank"
+                rel="noopener"
+                class="btn btn-paper"
+                data-i18n="cta.btn1"
+              >View on GitHub</a>
+              <a
+                href="https://github.com/fiue762/AnyRUA/releases/tag/v0.1.0"
+                target="_blank"
+                rel="noopener"
+                class="btn btn-dark-outline"
+                data-i18n="cta.btn2"
+              >Download v0.1.0 Demos</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Quiet Architectural Footer -->
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-left">
+          <a href="#" class="brand">
+            <img src="favicon.svg" alt="AnyRUA" class="brand-mark" />
+            <span>AnyRUA</span>
+          </a>
+          <p class="footer-note" data-i18n="footer.note" data-i18n-html></p>
+        </div>
+
+        <div class="footer-links">
+          <a href="https://github.com/fiue762/AnyRUA" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/fiue762/AnyRUA/releases/tag/v0.1.0" target="_blank" rel="noopener">Releases</a>
+          <a href="https://github.com/fiue762/AnyRUA/blob/main/docs/DEMOS.md" target="_blank" rel="noopener">DEMOS.md</a>
+          <a href="https://github.com/fiue762/AnyRUA/blob/main/docs/CONTROLS.md" target="_blank" rel="noopener">Controls</a>
+          <a href="https://github.com/fiue762/AnyRUA/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a>
+          <a href="https://github.com/fiue762/AnyRUA/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Video Theater Lightbox Modal -->
+    <div class="modal-backdrop" id="video-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-panel">
+        <div class="modal-head">
+          <div class="modal-title-group">
+            <span class="stage-tag" id="modal-sim-badge">LIBERO</span>
+            <h3 class="modal-title" id="modal-title">Demo</h3>
+            <span class="stage-tag" id="modal-task"></span>
+          </div>
+          <div class="stage-controls">
+            <div class="speed-toggle" role="group" aria-label="Modal playback speed">
+              <button type="button" class="speed-btn active" data-modal-speed="1">1×</button>
+              <button type="button" class="speed-btn" data-modal-speed="2">2×</button>
+            </div>
+            <button type="button" class="stage-action-btn" id="modal-close-btn" data-i18n="modal.close">Close</button>
+          </div>
+        </div>
+        <div class="modal-video-wrap">
+          <video id="modal-video" controls playsinline autoplay loop></video>
+        </div>
+        <div class="modal-foot">
+          <span class="modal-goal" id="modal-goal"></span>
+          <div class="modal-nav">
+            <button type="button" class="stage-action-btn" id="modal-prev-btn">← <span data-i18n="modal.prev">Prev</span></button>
+            <button type="button" class="stage-action-btn" id="modal-next-btn"><span data-i18n="modal.next">Next</span> →</button>
+            <a
+              id="modal-dl-link"
+              href="https://github.com/fiue762/AnyRUA/releases/tag/v0.1.0"
+              target="_blank"
+              rel="noopener"
+              class="stage-action-btn"
+              data-i18n="modal.dl"
+            >1536×864 Archive</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
