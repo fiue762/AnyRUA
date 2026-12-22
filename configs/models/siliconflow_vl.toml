@@ -1,0 +1,7 @@
+[model]
+id = "siliconflow_vl"
+provider = "siliconflow:Qwen/Qwen2.5-VL-72B-Instruct"
+display_name = "siliconflow_vl"
+api_key_env = "SILICONFLOW_API_KEY"
+coordinate_space = "auto"
+description = "Vision planner preset"

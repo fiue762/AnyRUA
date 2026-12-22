@@ -1,0 +1,35 @@
+# Local environments and configuration
+.venv/
+.env
+.env.*
+!.env.example
+anyrua.local.toml
+anyrua_keys.json
+*.pem
+*.key
+*.p12
+*.p8
+*.pfx
+
+# Simulator checkouts and local output
+third_party/
+runs/
+.scratch/
+.tools/
+*.log
+*.sqlite
+*.jsonl
+*.webm
+*.mov
+
+# Python and editor output
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage*
+.DS_Store

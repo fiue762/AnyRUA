@@ -1,0 +1,6 @@
+[eval]
+episodes = 3
+randomize = true
+record = true
+providers = ["zhipu:glm-4.6v"]
+benchmarks = [{name="robodojo", backend="real"}, {name="robotwin", backend="real"}, {name="libero", backend="real"}]

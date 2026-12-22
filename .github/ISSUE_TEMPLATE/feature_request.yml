@@ -1,0 +1,21 @@
+name: Feature request
+description: Suggest a control, model integration or simulator adapter.
+title: "[Feature] "
+body:
+  - type: textarea
+    id: use-case
+    attributes:
+      label: What are you trying to do?
+      description: Describe a task, the current limitation and the behaviour you want.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: How could we test this?
+      description: Include an example gesture, observation, model or simulator task. Explain what would count as success.
+  - type: textarea
+    id: inputs
+    attributes:
+      label: What information would the policy need?
+      description: Separate visible camera or robot feedback from anything only the simulator can provide.

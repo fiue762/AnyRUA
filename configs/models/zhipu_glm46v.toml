@@ -1,0 +1,8 @@
+# Declarative AnyRUA preset; no simulator is imported when loading.
+[model]
+id = "zhipu_glm46v"
+provider = "zhipu:glm-4.6v"
+display_name = "Zhipu GLM-4.6V"
+api_key_env = "ZHIPU_API_KEY"
+coordinate_space = "auto"
+description = "Zhipu GLM-4.6V simulator planner preset"

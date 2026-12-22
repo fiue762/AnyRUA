@@ -1,0 +1,8 @@
+# Declarative AnyRUA preset; no simulator is imported when loading.
+[model]
+id = "ollama_qwen25vl"
+provider = "ollama:qwen2.5vl"
+display_name = "Ollama Qwen2.5 VL"
+api_key_env = ""
+coordinate_space = "auto"
+description = "Ollama Qwen2.5 VL simulator planner preset"

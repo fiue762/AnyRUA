@@ -1,0 +1,8 @@
+# Declarative AnyRUA preset; no simulator is imported when loading.
+[model]
+id = "openai_gpt"
+provider = "openai:gpt-4.1"
+display_name = "OpenAI GPT"
+api_key_env = "OPENAI_API_KEY"
+coordinate_space = "auto"
+description = "OpenAI GPT simulator planner preset"

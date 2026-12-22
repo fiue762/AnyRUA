@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use AnyRUA in your research, please cite this software and the simulators used in your experiments."
+title: "AnyRUA"
+type: software
+authors:
+  - name: "AnyRUA contributors"
+version: "0.1.0"
+license: MIT
+abstract: "A unified browser cockpit and Robot-Use Agent runtime for controlling LIBERO, RoboTwin 2.0, and RoboDojo with mouse gestures or any vision-language model."
+keywords:
+  - robotics
+  - computer-use
+  - robot manipulation
+  - vision-language models
+  - simulation

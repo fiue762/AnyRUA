@@ -1,0 +1,8 @@
+# Declarative AnyRUA preset; no simulator is imported when loading.
+[model]
+id = "gemini_flash"
+provider = "gemini:gemini-2.5-flash"
+display_name = "Gemini Flash"
+api_key_env = "GEMINI_API_KEY"
+coordinate_space = "auto"
+description = "Gemini Flash simulator planner preset"

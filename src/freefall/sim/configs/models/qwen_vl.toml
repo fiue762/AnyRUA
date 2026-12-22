@@ -1,0 +1,7 @@
+[model]
+id = "qwen_vl"
+provider = "qwen:qwen2.5-vl-72b-instruct"
+display_name = "qwen_vl"
+api_key_env = "DASHSCOPE_API_KEY"
+coordinate_space = "auto"
+description = "Vision planner preset"

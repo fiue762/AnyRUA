@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "anyrua"
+version = "0.1.0"
+description = "Turn any Vision-Language Model into a smooth Robot-Use Agent across LIBERO, RoboTwin 2.0, and RoboDojo"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+authors = [{ name = "AnyRUA contributors" }, { name = "Freefall contributors" }]
+keywords = ["robotics", "VLM", "SkyDive", "simulation", "computer-use"]
+classifiers = [
+  "Operating System :: POSIX :: Linux",
+  "Operating System :: MacOS :: MacOS X",
+  "Operating System :: Microsoft :: Windows",
+  "Programming Language :: Python :: 3",
+]
+dependencies = [
+  "mcp>=1.10,<2",
+  "click>=8.1",
+  "cryptography>=42.0",
+  "httpx>=0.27",
+  "numpy>=1.26",
+  "pillow>=10.0",
+  "pydantic>=2.7",
+  "python-dotenv>=1.0",
+  "scipy>=1.12",
+  "starlette>=0.38",
+  "uvicorn>=0.30",
+  "websockets>=12.0",
+]
+
+[project.optional-dependencies]
+# Existing integrations may still install the sim extra.
+sim = []
+dev = ["pytest>=8.0", "coverage>=7.0"]
+
+[project.scripts]
+anyrua = "freefall.sim.cli:main"
+
+[project.urls]
+Homepage = "https://fiue762.github.io/AnyRUA/"
+Repository = "https://github.com/fiue762/AnyRUA"
+Issues = "https://github.com/fiue762/AnyRUA/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+freefall = ["sim/static/*", "sim/configs/*.toml", "sim/configs/*/*.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+# Correctness first: syntax and runtime errors, undefined and unused names,
+# likely bugs (bugbear) and invalid characters. Style is ruff format's job.
+select = ["E4", "E7", "E9", "F", "B", "PLE"]
+# zip() without strict= is fine here: every zip in this code pairs lists built together.
+# E741 (a variable named `l`) is style, not a bug.
+ignore = ["B905", "E741"]
+
+[tool.ruff.format]
+line-ending = "lf"

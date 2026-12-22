@@ -1,0 +1,7 @@
+[model]
+id = "kimi_vl"
+provider = "kimi:moonshot-v1-8k-vision-preview"
+display_name = "kimi_vl"
+api_key_env = "MOONSHOT_API_KEY"
+coordinate_space = "auto"
+description = "Vision planner preset"

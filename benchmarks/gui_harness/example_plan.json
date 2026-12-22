@@ -1,0 +1,14 @@
+{
+  "id": "demo",
+  "provider": "zhipu:glm-4.6v",
+  "thinking": "disabled",
+  "limit": 20,
+  "max_tokens": 90,
+  "api_slots": 4,
+  "request_timeout": 60,
+  "orders": [
+    ["ls9", "libero_spatial:9", 79, ["B"]],
+    ["re", "place_empty_cup", 56, ["B"]],
+    ["dp2", "general_pickup", 2, ["B"]]
+  ]
+}

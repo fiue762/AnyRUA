@@ -1,0 +1,7 @@
+* text=auto
+*.sh text eol=lf
+*.srt text eol=lf
+*.mp4 binary
+*.gif binary
+*.jpg binary
+*.png binary

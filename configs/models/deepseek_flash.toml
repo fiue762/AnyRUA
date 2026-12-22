@@ -1,0 +1,7 @@
+[model]
+id = "deepseek_flash"
+provider = "deepseek:deepseek-flash"
+display_name = "deepseek_flash"
+api_key_env = "DEEPSEEK_API_KEY"
+coordinate_space = "auto"
+description = "Vision planner preset"

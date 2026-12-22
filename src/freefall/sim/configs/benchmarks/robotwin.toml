@@ -1,0 +1,11 @@
+# Declarative AnyRUA preset; no simulator is imported when loading.
+[benchmark]
+name = "robotwin"
+display_name = "RoboTwin 2.0"
+engine = "SAPIEN"
+embodiment = "ALOHA-AgileX dual arm"
+default_backend = "real"
+default_task = "pick_dual_bottles"
+tasks = ["pick_dual_bottles", "adjust_bottle", "click_bell", "press_stapler", "click_alarmclock", "blocks_ranking_rgb", "move_can_pot", "beat_block_hammer"]
+default_prompt = "Pick up both bottles and move them to the center."
+max_turns = 8

@@ -1,0 +1,20 @@
+# Copy to anyrua.local.toml. Paths are relative to that file, or use absolute paths.
+# Keep only sections for installed engines. Keep credentials outside this file.
+[libero]
+root = "third_party/LIBERO"
+python = "~/envs/libero/bin/python"
+task = "libero_spatial:0"
+
+[robotwin]
+root = "third_party/RoboTwin"
+python = "~/envs/robotwin/bin/python"
+task = "pick_dual_bottles"
+profile = "interactive"
+
+[robodojo]
+root = "third_party/RoboDojo"
+python = "~/envs/robodojo/bin/python"
+task = "stack_blocks"
+profile = "interactive"
+# Let the last corrections run together at the cost of longer camera pauses.
+fast_finish = false

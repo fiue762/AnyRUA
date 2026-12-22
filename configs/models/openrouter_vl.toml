@@ -1,0 +1,7 @@
+[model]
+id = "openrouter_vl"
+provider = "openrouter:google/gemini-3.1-flash-lite"
+display_name = "openrouter_vl"
+api_key_env = "OPENROUTER_API_KEY"
+coordinate_space = "auto"
+description = "Vision planner preset"

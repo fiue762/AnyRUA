@@ -1,0 +1,8 @@
+# Declarative AnyRUA preset; no simulator is imported when loading.
+[model]
+id = "codex_astra"
+provider = "codex:astra"
+display_name = "Codex Astra"
+api_key_env = ""
+coordinate_space = "auto"
+description = "Codex Astra simulator planner preset"

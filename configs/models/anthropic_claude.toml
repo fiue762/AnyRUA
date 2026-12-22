@@ -1,0 +1,8 @@
+# Declarative AnyRUA preset; no simulator is imported when loading.
+[model]
+id = "anthropic_claude"
+provider = "anthropic:claude-sonnet-4-5"
+display_name = "Anthropic Claude"
+api_key_env = "ANTHROPIC_API_KEY"
+coordinate_space = "auto"
+description = "Anthropic Claude simulator planner preset"

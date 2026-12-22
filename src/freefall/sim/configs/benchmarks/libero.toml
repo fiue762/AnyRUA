@@ -1,0 +1,11 @@
+# Declarative AnyRUA preset; no simulator is imported when loading.
+[benchmark]
+name = "libero"
+display_name = "LIBERO"
+engine = "MuJoCo / robosuite"
+embodiment = "Franka Emika Panda 7-DoF"
+default_backend = "real"
+default_task = "libero_spatial:0"
+tasks = ["libero_spatial:0", "libero_object:0", "libero_goal:0", "libero_10:0"]
+default_prompt = "Put the black bowl on the plate."
+max_turns = 10

@@ -1,0 +1,11 @@
+# Declarative AnyRUA preset; no simulator is imported when loading.
+[benchmark]
+name = "robodojo"
+display_name = "RoboDojo"
+engine = "Isaac Sim / Isaac Lab"
+embodiment = "ARX X5 dual arm"
+default_backend = "real"
+default_task = "stack_blocks"
+tasks = ["stack_blocks", "put_bottles_into_dustbin", "align_blocks"]
+default_prompt = "Stack the three blocks into one tower."
+max_turns = 8

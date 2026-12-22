@@ -1,0 +1,149 @@
+{
+  "project": "AnyRUA",
+  "release": "https://github.com/fiue762/AnyRUA/releases/tag/v0.1.0",
+  "archives": [
+    "AnyRUA-demos-v0.1.0-libero.zip",
+    "AnyRUA-demos-v0.1.0-robotwin.zip",
+    "AnyRUA-demos-v0.1.0-robodojo-part1.zip",
+    "AnyRUA-demos-v0.1.0-robodojo-part2.zip"
+  ],
+  "format": "1536x864 H.264 20 FPS full-screen recordings (no subtitles, 1x native speed)",
+  "provider": "zhipu:glm-4.6v",
+  "demos": [
+    {
+      "clip": "libero-cabinet-bowl-to-plate.mp4",
+      "benchmark": "libero",
+      "task": "libero_spatial:9",
+      "seed": 79,
+      "goal": "pick up the black bowl on the wooden cabinet and place it on the plate",
+      "duration_s": 71.05,
+      "video_sha256": "8e76998198bc474da1eedea9b5713d6306b479be46565ddf4469d8bffda0369c"
+    },
+    {
+      "clip": "libero-ramekin-bowl-to-plate.mp4",
+      "benchmark": "libero",
+      "task": "libero_spatial:5",
+      "seed": 75,
+      "goal": "pick up the black bowl on the ramekin and place it on the plate",
+      "duration_s": 133.1,
+      "video_sha256": "6844cbc9bf11d390256935e32a1e7496cf1b3be2402cc0462e9133ad7d629fa3"
+    },
+    {
+      "clip": "libero-bowl-to-stove.mp4",
+      "benchmark": "libero",
+      "task": "libero_goal:1",
+      "seed": 65,
+      "goal": "put the bowl on the stove",
+      "duration_s": 122.7,
+      "video_sha256": "2c41b37a6d2fc27e6de1e4a2b988e31542d2f9dcd390ba7cb78764c547ae1446"
+    },
+    {
+      "clip": "libero-center-bowl-to-plate.mp4",
+      "benchmark": "libero",
+      "task": "libero_spatial:2",
+      "seed": 64,
+      "goal": "pick up the black bowl from table center and place it on the plate",
+      "duration_s": 152.05,
+      "video_sha256": "d1ed03aa4811a6876a639a00d902fab346b13fb941fd8885dde6a33ed14b1e3d"
+    },
+    {
+      "clip": "libero-close-microwave.mp4",
+      "benchmark": "libero",
+      "task": "libero_90:33",
+      "seed": 53,
+      "goal": "close the microwave",
+      "duration_s": 122.8,
+      "video_sha256": "195f0fdb0761b53fb4e8a8be9784ac221995272da2b8351261b8019ace24f331"
+    },
+    {
+      "clip": "robodojo-pickup-conch-shell.mp4",
+      "benchmark": "robodojo",
+      "task": "general_pickup",
+      "seed": 2,
+      "goal": "Pick up the conch shell by 10 cm.",
+      "duration_s": 102.55,
+      "video_sha256": "29e737b3061c2149f58d3eddba1c76ce294acac28be5dcf96a073e0c7b01f3bc"
+    },
+    {
+      "clip": "robodojo-pickup-mint-scissors.mp4",
+      "benchmark": "robodojo",
+      "task": "general_pickup",
+      "seed": 0,
+      "goal": "Pick up the mint green scissors by 10 cm.",
+      "duration_s": 116.35,
+      "video_sha256": "762037f7f75c77fc1bc476e8fbfa1be5e5da95997542598a3b60074bba25259c"
+    },
+    {
+      "clip": "robodojo-pickup-paint-roller.mp4",
+      "benchmark": "robodojo",
+      "task": "general_pickup",
+      "seed": 8,
+      "goal": "Pick up the paint roller with yellow stripes by 10 cm.",
+      "duration_s": 147.95,
+      "video_sha256": "6a6a087040236cc1629f8354b56cb8d21a37feffe873b07840272dee92e65999"
+    },
+    {
+      "clip": "robodojo-pickup-lavender-shovel.mp4",
+      "benchmark": "robodojo",
+      "task": "general_pickup",
+      "seed": 1,
+      "goal": "Pick up the lavender plastic shovel by 10 cm.",
+      "duration_s": 164.8,
+      "video_sha256": "6446fc7032f34687bbb0f4831132f76656d2554d8f910dd48bb020b2c6745f20"
+    },
+    {
+      "clip": "robodojo-pickup-noodle-cup.mp4",
+      "benchmark": "robodojo",
+      "task": "general_pickup",
+      "seed": 6,
+      "goal": "Pick up the noodle cup by 10 cm.",
+      "duration_s": 139.4,
+      "video_sha256": "c5326ce93a898a362321a8e68556f85ebab97a319ee50dbd9ad949a3362fd606"
+    },
+    {
+      "clip": "robotwin-place-empty-cup.mp4",
+      "benchmark": "robotwin",
+      "task": "place_empty_cup",
+      "seed": 56,
+      "goal": "place empty cup",
+      "duration_s": 111.25,
+      "video_sha256": "1a1ff5c04fd0a6ab245fce76079375aaec8eb6a51e83ecbba6fc164187882d80"
+    },
+    {
+      "clip": "robotwin-move-playingcard-away.mp4",
+      "benchmark": "robotwin",
+      "task": "move_playingcard_away",
+      "seed": 55,
+      "goal": "move playingcard away",
+      "duration_s": 135.6,
+      "video_sha256": "7af9726725929dfa0840ee6e7f15fa818e913860fb4fb5025fa2591caf6893dc"
+    },
+    {
+      "clip": "robotwin-click-bell.mp4",
+      "benchmark": "robotwin",
+      "task": "click_bell",
+      "seed": 52,
+      "goal": "Press the bell on the table.",
+      "duration_s": 78.1,
+      "video_sha256": "286e9abae088ab88acc9447b0a500f6310e830d0af9cad7fba9c1cd70c402d01"
+    },
+    {
+      "clip": "robotwin-press-stapler.mp4",
+      "benchmark": "robotwin",
+      "task": "press_stapler",
+      "seed": 51,
+      "goal": "Press the stapler.",
+      "duration_s": 136.2,
+      "video_sha256": "13f0d29f8fcbba03740dd7e2df291d21f02d9d215ca24e6ea9c33947bd27b6fe"
+    },
+    {
+      "clip": "robotwin-click-alarmclock.mp4",
+      "benchmark": "robotwin",
+      "task": "click_alarmclock",
+      "seed": 53,
+      "goal": "Press the button on the alarm clock.",
+      "duration_s": 102.8,
+      "video_sha256": "48aac31cb66eb1d2830e371e63bb65d4200f1253ec3523a333924813b1263c60"
+    }
+  ]
+}
